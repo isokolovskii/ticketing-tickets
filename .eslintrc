@@ -1,0 +1,30 @@
+{
+  "root": true,
+  "extends": ["plugin:@typescript-eslint/recommended", "prettier/@typescript-eslint", "plugin:prettier/recommended"],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint", "import", "eslint-plugin-prefer-arrow"],
+  "rules": {
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-non-null-assertion": "off",
+    "@typescript-eslint/no-namespace": "off",
+    "prefer-arrow/prefer-arrow-functions": [
+      "error",
+      {
+        "disallowPrototype": true,
+        "singleReturnOnly": true,
+        "classPropertiesAllowed": true
+      }
+    ],
+    "arrow-body-style": ["error", "as-needed"],
+    "import/order": [
+      "error",
+      {
+        "groups": ["external", "internal", "builtin", "parent", "unknown", "index", "sibling"],
+        "newlines-between": "always"
+      }
+    ],
+    "import/no-absolute-path": 2,
+    "import/no-useless-path-segments": 2,
+    "import/newline-after-import": 2
+  }
+}
