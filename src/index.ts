@@ -8,7 +8,7 @@ const bootstrap = async () => {
   }
 
   try {
-    await mongoose.connect('mongodb://tickets-db-service:27017/auth', {
+    await mongoose.connect('mongodb://tickets-db-service:27017/tickets', {
       useNewUrlParser: true,
       useUnifiedTopology: true,
       useCreateIndex: true,
