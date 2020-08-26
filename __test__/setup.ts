@@ -39,7 +39,7 @@ afterAll(async () => {
 global.signup = () => {
   // Build a JWT payload { id, email }
   const payload = {
-    id: '',
+    id: '1',
     email: 'test@email.dev',
   }
 
