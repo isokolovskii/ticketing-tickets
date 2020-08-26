@@ -1,13 +1,11 @@
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
-import request from 'supertest'
-
-import { app } from '../src/app'
+import jwt from 'jsonwebtoken'
 
 declare global {
   namespace NodeJS {
     interface Global {
-      signup(): Promise<string[]>
+      signup(): string[]
     }
   }
 }
@@ -38,13 +36,25 @@ afterAll(async () => {
   await mongoose.connection.close()
 })
 
-global.signup = async () => {
-  const email = 'test@email.dev'
-  const password = 'testpassword'
+global.signup = () => {
+  // Build a JWT payload { id, email }
+  const payload = {
+    id: '',
+    email: 'test@email.dev',
+  }
 
-  const response = await request(app).post('/api/users/signup').send({ email, password }).expect(201)
+  // Create the JWT
+  const token = jwt.sign(payload, process.env.JWT_KEY!)
 
-  const cookie = response.get('Set-Cookie')
+  // Build session Object { jwt: MY_JWT }
+  const session = { jwt: token }
 
-  return cookie
+  // Turn that sessio nin JSON
+  const sessionJSON = JSON.stringify(session)
+
+  // Encode JSON as base64
+  const encodedSession = Buffer.from(sessionJSON).toString('base64')
+
+  // Return a string that the cookie with the encoded data
+  return [`express:sess=${encodedSession}`]
 }
